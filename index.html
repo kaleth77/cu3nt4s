@@ -427,10 +427,15 @@ fetch("https://api.github.com/repos/kaleth77/kpreloj/contents/img")
                     }
                 }
             };
+            // Catálogo ordenado: relojcurrenh=hombre, relojcurrenm=mujer, relojcurrenp=pareja, relojcurreno=otros
             let cat = "cat_o";
-            if(file.name.includes("h")) cat="cat_h";
-            else if(file.name.includes("m")) cat="cat_m";
-            else if(file.name.includes("p")) cat="cat_p";
+            let m = file.name.toLowerCase().match(/^relojcurren([hmpo])/);
+            if(m){
+                if(m[1]==="h") cat="cat_h";
+                else if(m[1]==="m") cat="cat_m";
+                else if(m[1]==="p") cat="cat_p";
+                else cat="cat_o";
+            }
             document.getElementById(cat).appendChild(img);
         }
     });
